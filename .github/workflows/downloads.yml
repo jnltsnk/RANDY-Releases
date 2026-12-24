@@ -1,0 +1,153 @@
+name: RANDY · страница загрузки
+on:
+  release:
+    types: [published, edited]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: randy-downloads
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'jnltsnk/RANDY-Releases' && (github.event_name == 'workflow_dispatch' || (!github.event.release.draft && !github.event.release.prerelease))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Проверить подпись и обновить блок загрузки
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import base64
+          from datetime import datetime
+          import hashlib
+          import html
+          import json
+          import os
+          from pathlib import Path
+          import re
+          import subprocess
+          import tempfile
+          import time
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          def api(path, data=None):
+              args = ["gh", "api", "repos/" + repo + "/" + path]
+              if data is not None:
+                  args.extend(["--method", "PUT", "--input", "-"])
+              return json.loads(subprocess.check_output(args, input=json.dumps(data).encode() if data else None))
+
+          def latest():
+              item = api("releases/latest")
+              if item["draft"] or item["prerelease"] or not re.fullmatch(r"v[0-9]{4}\.[0-9]{2}\.[0-9]{2}-[1-9][0-9]*", item["tag_name"]):
+                  raise ValueError("Ожидается стабильная сборка RANDY.")
+              return item
+
+          def validate(item, base, mac, win):
+              assets = {a["name"]: a for a in item["assets"]}
+              if len(assets) != len(item["assets"]) or not {mac, win, "release.json"} <= assets.keys():
+                  raise ValueError("В выпуске должны быть оба установщика и описание.")
+              raw = subprocess.check_output(["curl", "-fsSL", "--proto", "=https", "--max-time", "25",
+                  "--max-filesize", "65536", "--retry", "3", "--retry-all-errors", base + "release.json"])
+              signed = json.loads(raw)
+              entry = signed["release"]
+              # Only RANDY's public verification key is needed.
+              with tempfile.TemporaryDirectory() as temp:
+                  key, signature = Path(temp)/"key.pem", Path(temp)/"signature"
+                  key.write_text(PUBLIC_KEY)
+                  signature.write_bytes(base64.b64decode(signed["signature"], validate=True))
+                  subprocess.run(["openssl", "dgst", "-sha256", "-verify", key, "-signature", signature],
+                                 input=json.dumps(entry, sort_keys=True, separators=(",", ":")).encode(), check=True)
+              if f"v{entry['version']}-{entry['number']}" != item["tag_name"] or "delta" in entry:
+                  raise ValueError("Номер или формат выпуска не совпадает с подписью.")
+              manifest = {"archive": "release.json", "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+              for name, record in [(mac, entry), (win, entry["windows"]), ("release.json", manifest)]:
+                  asset = assets[name]
+                  if (record["archive"] != name or asset["state"] != "uploaded" or asset["size"] <= 0
+                          or asset["size"] != record["bytes"] or asset["digest"] != "sha256:" + record["sha256"]):
+                      raise ValueError("Файл не совпадает с подписанным описанием: " + name)
+              for name in (mac, win):
+                  subprocess.run(["curl", "-fsSIL", "--proto", "=https", "--max-time", "25", "--retry", "3",
+                                  "--retry-all-errors", "-o", os.devnull, base + name], check=True)
+
+          def release_block(item):
+              tag = item["tag_name"]
+              number = tag.split("-")[-1]
+              base = f"https://github.com/{repo}/releases/download/{tag}/"
+              mac = f"RANDY-{tag[1:]}-Apple-Silicon.zip"
+              win = "RANDY-Setup-x64.exe"
+              validate(item, base, mac, win)
+              months = "января февраля марта апреля мая июня июля августа сентября октября ноября декабря".split()
+              d = datetime.strptime(tag[1:11], "%Y.%m.%d")
+              lines = [
+                  '<p align="center">',
+                  f'  <a href="{base}{mac}"><img src=".github/studio/mac.svg" width="320" alt="Скачать для Mac · macOS 12+ · Apple Silicon · ZIP"></a>',
+                  f'  <a href="{base}{win}"><img src=".github/studio/windows.svg" width="320" alt="Скачать для Windows · Windows 11 x64 · Intel и AMD · EXE"></a>',
+                  '</p>',
+                  f'<p align="center"><strong>Сборка {number}</strong> &nbsp;·&nbsp; {d.day} {months[d.month - 1]} {d.year}</p>',
+              ]
+              body = (item["body"] or "").replace("\r", "")
+              # Render release text as text only. The two download URLs always come from verified assets.
+              def plain(s):
+                  s = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", s)
+                  return html.escape(s.strip()).replace("\n", " ")
+              sections = re.split(r"(?m)^(?:\*\*|#{1,4} )([^*\n]+?)(?:\*\*|$) *(?=\n|·|$)", body)
+              for title, text in zip(sections[1::2], sections[2::2]):
+                  if title.startswith("Переход ") and text.strip():
+                      lines.extend(["", f"<p><strong>{plain(title)}</strong><br>{plain(text).replace(chr(96), '')}</p>"])
+                  elif title.strip() == "Что изменилось" and text.strip():
+                      points = re.split(r"(?m)^\s*[-*] +", text)
+                      changes = "".join("<li>" + plain(t) + "</li>" for t in points if t.strip())
+                      lines.extend(["", f"<details><summary><strong>Что изменилось в сборке {number}</strong></summary>",
+                                    "<ul>" + changes + "</ul>", "</details>"])
+              warning = body.partition("**Проверка файлов**")[2].split("\n\n")[0]
+              note = warning.partition("обоих установщиков.")[2].strip()
+              lines.extend(["", "<details><summary>Подписи и контрольные суммы</summary>",
+                            f'<p><a href="{base}release.json">Описание выпуска</a> подписано ключом RANDY и содержит SHA-256 обоих установщиков. {plain(note)}</p>',
+                            "</details>"])
+              return "\n".join(lines)
+
+          PUBLIC_KEY = """-----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAvtYCYj8dI2d0+S3JGHaO
+          IVRHIfF3xfSyjmj2OX6wwwFdGAI9g9c9wv0ui1UMJTnqwqMf26658mfRKrYTSKtu
+          /EQVMViC9DJT3407uI7efDhS1jOc/+qtLFn4ZhwBzMZ/E4hmzfsPBvjHSv6iBGVa
+          10rCMTb5M3W/J9F5blwiKkZQQBIkSweCCfUcIiaga/C2eOnxFtfgPCzTVV9PktJE
+          gxKND4ye9BDBKiK60Hjycz15v1FOeB0GKMul9GwGVDUU9EpjKRcgXy1b/2O2w0LK
+          /Dzilnz2TJKddUxTDKHWCREIKSdSFqxCnEBymYooNKn76A2dLiFcH6yBSipaW6LL
+          lNvNhKhvSNoI2cSBW0EQQoQgp12TcabFA4j/4rrLIJq23t5NPUQx+agK7v0lHFjy
+          Vu3V8r3Sc64SyUZrATHVXi/6Fgp29s+58l6NIGS5tQg41RmlkE2s4/hoHoUP6lh1
+          Gm6OH0g7CeBKJ363OVVyi7nRS+XM5uVuAn8KUBUQ71krAgMBAAE=
+          -----END PUBLIC KEY-----
+          """
+          def main():
+              item = latest()
+              if os.environ.get("GITHUB_EVENT_NAME") == "release":
+                  event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
+                  for delay in (3, 6, 12):
+                      if item["id"] == event["release"]["id"] or event["action"] != "published":
+                          break
+                      time.sleep(delay)
+                      item = latest()
+              content = release_block(item)
+              doc = api("contents/README.md?ref=main")
+              current = base64.b64decode(doc["content"]).decode()
+              start, end = "<!-- randy:release -->", "<!-- /randy:release -->"
+              if current.count(start) != 1 or current.count(end) != 1 or current.index(start) > current.index(end):
+                  raise ValueError("Проверьте границы блока загрузки в README.")
+              updated = current.split(start)[0] + start + "\n" + content + "\n" + end + current.split(end)[1]
+              if updated != current:
+                  check = latest()
+                  if any(check[k] != item[k] for k in ("id", "tag_name", "body", "updated_at")):
+                      raise ValueError("Выпуск сменился во время проверки. Повторите запуск.")
+                  api("contents/README.md", {"branch": "main", "sha": doc["sha"],
+                      "content": base64.b64encode(updated.encode()).decode(),
+                      "message": "RANDY · обновить загрузки и описание " + item["tag_name"]})
+                  print("README обновлён", item["tag_name"])
+              else:
+                  print("README уже актуален", item["tag_name"])
+
+          main()

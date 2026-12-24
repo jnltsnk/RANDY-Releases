@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="88" viewBox="0 0 320 88" role="img" aria-labelledby="title">
+  <title id="title">Скачать для Windows · Windows 11 x64 · Intel и AMD · EXE</title>
+  <rect x="3" y="4" width="314" height="80" rx="14" fill="#d4f786"/>
+  <g fill="#19220f">
+    <path d="M23 29h14v14H23zM39 29h14v14H39zM23 45h14v14H23zM39 45h14v14H39z"/>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+      <text x="65" y="40" font-size="19" letter-spacing="-.4" font-weight="700">Скачать для Windows</text>
+      <text x="65" y="61" font-size="13" fill="#364722">11 x64 · Intel и AMD · EXE</text>
+    </g>
+  </g>
+  <path transform="translate(3)" d="M284 32v17m-7-7 7 7 7-7m-17 8v5h20v-5" fill="none" stroke="#19220f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

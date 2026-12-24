@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="162" viewBox="0 0 920 162" role="img" aria-labelledby="title">
+  <title id="title">RANDY</title>
+  <defs>
+    <linearGradient id="gold" x1=".18" y1="0" x2=".72" y2="1">
+      <stop stop-color="#ffe077"/>
+      <stop offset=".42" stop-color="#ffc632"/>
+      <stop offset="1" stop-color="#ffa815"/>
+    </linearGradient>
+    <clipPath id="tile"><path d="M165 0H435C549 0 600 51 600 165V435C600 549 549 600 435 600H165C51 600 0 549 0 435V165C0 51 51 0 165 0Z"/></clipPath>
+    <path id="profile" d="
+      M-35 525 C15 473 31 451 59 444 C134 388 139 349 151 284
+      C156 260 145 244 145 223 C145 168 158 145 199 101
+      C221 74 247 60 289 60 C341 60 380 82 426 112
+      C458 134 466 159 470 185 L480 235 C486 262 475 269 466 284
+      C459 293 460 299 465 309 L489 355 C498 371 490 382 473 382 H462
+      C453 382 452 386 451 397 Q451 410 438 412 Q441 427 427 431
+      C422 433 420 437 421 446 C427 478 408 487 374 487
+      C348 487 338 480 323 475 Q317 472 314 479 C302 507 280 506 261 530 Q255 536 259 544
+      L284 620 H-35 Z"/>
+    <clipPath id="f0"><rect x="504" y="46" width="112" height="70" rx="5"/></clipPath>
+    <clipPath id="f1"><rect x="621" y="46" width="112" height="70" rx="5"/></clipPath>
+    <clipPath id="f2"><rect x="738" y="46" width="112" height="70" rx="5"/></clipPath>
+    <clipPath id="f3"><rect x="855" y="46" width="112" height="70" rx="5"/></clipPath>
+    <clipPath id="bounds"><rect width="920" height="162" rx="18"/></clipPath>
+    <pattern id="ticks" width="39" height="18" x="504" y="18" patternUnits="userSpaceOnUse">
+      <path stroke="#798574" d="M1 18v-9m13 9v-4m13 4v-4"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#bounds)">
+    <rect width="920" height="162" fill="#151715"/>
+    <g transform="translate(36 33) scale(.16)" clip-path="url(#tile)">
+      <path fill="url(#gold)" d="M0 0H600V600H220L54 529L0 481Z"/>
+      <use href="#profile" fill="#000"/>
+    </g>
+    <g fill="#f2f3ed" fill-rule="evenodd" transform="translate(156 48) scale(.975 1)">
+      <path d="M0 0H30Q55 0 55 22Q55 36 43 41L58 66H38L26 44H18V66H0ZM18 14V31H29Q37.5 31 37.5 22Q37.5 14 29 14Z"/>
+      <path transform="translate(5)" d="M57 66L80 0H102L125 66H106L102 53H79L75 66ZM83 39H98L90.5 15Z"/>
+      <path transform="translate(5)" d="M128 66V0H144L170 37V0H187V66H171L145 29V66Z"/>
+      <path transform="translate(4)" d="M195 0H221Q254 0 254 33Q254 66 221 66H195ZM213 15V51H220Q236 51 236 33Q236 15 220 15Z"/>
+      <path transform="translate(8)" d="M250 0H270L283 26L296 0H316L292 42V66H274V42Z"/>
+    </g>
+    <rect x="504" y="18" width="416" height="18" fill="url(#ticks)"/>
+    <g clip-path="url(#f0)">
+      <rect x="504" y="46" width="112" height="70" fill="#465342"/>
+      <use href="#profile" fill="#151715" transform="translate(523 51) scale(.112)"/>
+    </g>
+    <g clip-path="url(#f1)">
+      <rect x="621" y="46" width="112" height="70" fill="#849674"/>
+      <use href="#profile" fill="#151715" transform="translate(623 36) scale(.164)"/>
+    </g>
+    <g clip-path="url(#f2)">
+      <rect x="738" y="46" width="112" height="70" fill="#d4f786"/>
+      <use href="#profile" fill="#151715" transform="translate(695 13) scale(.256)"/>
+    </g>
+    <g clip-path="url(#f3)">
+      <rect x="855" y="46" width="112" height="70" fill="#849674"/>
+      <use href="#profile" fill="#151715" transform="translate(748 -23) scale(.34)"/>
+    </g>
+    <path stroke="#394039" stroke-linecap="round" stroke-width="8" d="M508 130h157m14 0h69m92 0h91"/>
+    <path stroke="#d4f786" stroke-linecap="round" stroke-width="8" d="M762 130h64"/>
+    <path fill="#ffbf2e" d="M790 17h16v11l-7 7v110h-2V35l-7-7z"/>
+  </g>
+</svg>

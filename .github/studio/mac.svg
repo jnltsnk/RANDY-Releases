@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="88" viewBox="0 0 320 88" role="img" aria-labelledby="title">
+  <title id="title">Скачать для Mac · macOS 12+ · Apple Silicon · ZIP</title>
+  <rect x="3" y="4" width="314" height="80" rx="14" fill="#d4f786"/>
+  <g fill="#19220f">
+    <path transform="translate(23 26) scale(1.42)" d="M17.05 12.53c.03 3.69 3.24 4.92 3.27 4.93-.03.09-.51 1.75-1.69 3.46-1.02 1.48-2.08 2.96-3.75 2.99-1.64.03-2.17-.97-4.05-.97-1.87 0-2.46.94-4.01 1-1.61.06-2.84-1.61-3.87-3.08C.86 17.84-.74 12.35 1.4 8.65a6.03 6.03 0 0 1 5.09-3.08c1.59-.03 3.1 1.07 4.07 1.07.98 0 2.81-1.32 4.74-1.13.81.04 3.09.33 4.55 2.47-.12.07-2.83 1.65-2.8 4.55zM13.97 3.54C14.82 2.51 15.4 1.1 15.24 0c-1.22.05-2.69.82-3.56 1.83-.78.9-1.46 2.35-1.27 3.53 1.36.1 2.72-.69 3.56-1.82z"/>
+    <g font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+      <text x="65" y="40" font-size="19" letter-spacing="-.4" font-weight="700">Скачать для Mac</text>
+      <text x="65" y="61" font-size="13" fill="#364722">macOS 12+ · Apple Silicon · ZIP</text>
+    </g>
+  </g>
+  <path transform="translate(3)" d="M284 32v17m-7-7 7 7 7-7m-17 8v5h20v-5" fill="none" stroke="#19220f" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
