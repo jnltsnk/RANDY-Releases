@@ -2,7 +2,7 @@
 
 В RANDY можно разбить сценарий на сцены и кадры, собрать раскадровку и создать изображения и видео в едином стиле.
 
-**[Скачать RANDY для Mac](https://github.com/jnltsnk/RANDY-Releases/releases/latest)** · Apple Silicon · macOS 12 или новее
+**[Скачать RANDY](https://github.com/jnltsnk/RANDY-Releases/releases/latest)**
 
 ## Быстрый старт
 
