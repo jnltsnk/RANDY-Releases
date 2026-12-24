@@ -9,7 +9,7 @@
   <a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.22-64/RANDY-2026.12.22-64-Apple-Silicon.zip"><img src=".github/studio/mac.svg" width="320" alt="Скачать для Mac · macOS 12+ · Apple Silicon · ZIP"></a>
   <a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.22-64/RANDY-Setup-x64.exe"><img src=".github/studio/windows.svg" width="320" alt="Скачать для Windows · Windows 11 x64 · Intel и AMD · EXE"></a>
 </p>
-<p align="center"><strong>Сборка 64</strong></p>
+<p align="center"><strong>Сборка 64</strong> &nbsp;·&nbsp; 22 декабря 2026</p>
 
 <p><strong>Переход со сборки 63</strong><br>Сохраните резервную копию проектов и установите сборку 64 вручную. Формат проектов изменился с 32 до 35. При первом открытии каждого проекта RANDY сохранит его прежнюю версию в project.before-v35.json.</p>
 
