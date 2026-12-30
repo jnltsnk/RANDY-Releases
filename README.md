@@ -6,19 +6,13 @@
 
 <!-- randy:release -->
 <p align="center">
-  <a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.24-65/RANDY-2026.12.24-65-Apple-Silicon.zip"><img src=".github/studio/mac.svg" width="320" alt="Скачать для Mac · macOS 12+ · Apple Silicon · ZIP"></a>
-  <a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.24-65/RANDY-Setup-x64.exe"><img src=".github/studio/windows.svg" width="320" alt="Скачать для Windows · Windows 11 x64 · Intel и AMD · EXE"></a>
+  <a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.30-67/RANDY-2026.12.30-67-Apple-Silicon.zip"><img src=".github/studio/mac.svg" width="320" alt="Скачать для Mac · macOS 12+ · Apple Silicon · ZIP"></a>
+  <a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.30-67/RANDY-Setup-x64.exe"><img src=".github/studio/windows.svg" width="320" alt="Скачать для Windows · Windows 11 x64 · Intel и AMD · EXE"></a>
 </p>
-<p align="center"><strong>Сборка 65</strong> &nbsp;·&nbsp; 24 декабря 2026</p>
-
-<p><strong>Переход со сборки 64</strong><br>Сохраните резервную копию проектов и установите сборку 65 вручную. Формат проектов изменился с 35 до 36. При первом открытии проекта RANDY сохранит предыдущую версию в project.before-v36.json.</p>
-
-<details><summary><strong>Что изменилось в сборке 65</strong></summary>
-<ul><li>Нажмите название проекта в верхней строке, чтобы выбрать сцену, или название сцены, чтобы перейти к кадру. Галочка отмечает текущий пункт.</li><li>При переходе между кадрами сохраняется выбранная вкладка «Изображение» или «Видео».</li><li>Интерфейс получил тёмную графитовую палитру с коралловыми акцентами.</li></ul>
-</details>
+<p align="center"><strong>Сборка 67</strong> &nbsp;·&nbsp; 30 декабря 2026</p>
 
 <details><summary>Подписи и контрольные суммы</summary>
-<p><a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.24-65/release.json">Описание выпуска</a> подписано ключом RANDY и содержит SHA-256 обоих установщиков. У приложения для Mac локальная подпись. Оно не проходило нотариальную проверку Apple. Установщик Windows без подписи Authenticode. Система может предупредить о неизвестном издателе или заблокировать запуск.</p>
+<p><a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.30-67/release.json">Описание выпуска</a> подписано ключом RANDY и содержит SHA-256 обоих установщиков. У приложения для Mac локальная подпись. Оно не проходило нотариальную проверку Apple. Установщик Windows без подписи Authenticode. Система может предупредить о неизвестном издателе или заблокировать запуск.</p>
 </details>
 <!-- /randy:release -->
 
