@@ -6,19 +6,13 @@
 
 <!-- randy:release -->
 <p align="center">
-  <a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.31-68/RANDY-2026.12.31-68-Apple-Silicon.zip"><img src=".github/studio/mac.svg" width="320" alt="Скачать для Mac · macOS 12+ · Apple Silicon · ZIP"></a>
-  <a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.31-68/RANDY-Setup-x64.exe"><img src=".github/studio/windows.svg" width="320" alt="Скачать для Windows · Windows 11 x64 · Intel и AMD · EXE"></a>
+  <a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.31-69/RANDY-2026.12.31-69-Apple-Silicon.zip"><img src=".github/studio/mac.svg" width="320" alt="Скачать для Mac · macOS 12+ · Apple Silicon · ZIP"></a>
+  <a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.31-69/RANDY-Setup-x64.exe"><img src=".github/studio/windows.svg" width="320" alt="Скачать для Windows · Windows 11 x64 · Intel и AMD · EXE"></a>
 </p>
-<p align="center"><strong>Сборка 68</strong> &nbsp;·&nbsp; 31 декабря 2026</p>
-
-<p><strong>Переход со сборки 67</strong><br>Формат проектов изменился с 40 до 42. Сохраните резервную копию проектов, дождитесь завершения задач, закройте RANDY и установите полную сборку для своей системы вручную. При первом открытии каждого проекта RANDY сохранит его прежнюю запись в файле project.before-v42.json.</p>
-
-<details><summary><strong>Что изменилось в сборке 68</strong></summary>
-<ul><li>В разделе «Режиссура» можно сохранить замысел, план сцен, черновик сценария и библию проекта.</li><li>Для каждой сцены можно записать звуковые события и проверить, как состояние персонажей и предметов меняется на стыках.</li><li>В настройках видео Seedance 2.5 теперь можно выбрать режим монтажа для отдельного кадра.</li></ul>
-</details>
+<p align="center"><strong>Сборка 69</strong> &nbsp;·&nbsp; 31 декабря 2026</p>
 
 <details><summary>Подписи и контрольные суммы</summary>
-<p><a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.31-68/release.json">Описание выпуска</a> подписано ключом RANDY и содержит SHA-256 обоих установщиков. У приложения для Mac локальная подпись. Оно не проходило нотариальную проверку Apple. Установщик Windows без подписи Authenticode. Система может предупредить о неизвестном издателе или заблокировать запуск.</p>
+<p><a href="https://github.com/jnltsnk/RANDY-Releases/releases/download/v2026.12.31-69/release.json">Описание выпуска</a> подписано ключом RANDY и содержит SHA-256 обоих установщиков. У приложения для Mac локальная подпись. Оно не проходило нотариальную проверку Apple. Установщик Windows без подписи Authenticode. Система может предупредить о неизвестном издателе или заблокировать запуск.</p>
 </details>
 <!-- /randy:release -->
 
